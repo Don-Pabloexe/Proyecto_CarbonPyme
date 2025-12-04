@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>CarbonPYME · Huella de carbono para PYMES</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --green-main: #059669;
+      --green-soft: #10b981;
+      --green-dark: #064e3b;
+
+      --gray-900: #111827;
+      --gray-800: #1f2937;
+      --gray-700: #374151;
+      --gray-600: #4b5563;
+      --gray-500: #6b7280;
+      --gray-200: #e5e7eb;
+      --gray-100: #f3f4f6;
+      --gray-50: #f9fafb;
+
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #ecfdf5 0, #ffffff 50%, #f3f4ff 100%);
+      color: var(--gray-900);
+      scroll-behavior: smooth;
+    }
+
+    body { line-height: 1.6; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Layout general */
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid rgba(209, 213, 219, 0.5);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 2px solid var(--green-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--green-main);
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-brand-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .nav-brand-sub {
+      font-size: 0.75rem;
+      color: var(--gray-500);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--gray-700);
+    }
+
+    .nav-links a {
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #22c55e, #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.65rem 1.2rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #22c55e);
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(22, 163, 74, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(22, 163, 74, 0.45);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--green-dark);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: var(--gray-50);
+      transform: translateY(-1px);
+    }
+
+    main { flex: 1; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    section + section { margin-top: 4.5rem; }
+
+    .section-header { margin-bottom: 1.5rem; }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--green-main);
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-top: 0.15rem;
+      color: var(--gray-900);
+    }
+
+    .section-subtitle {
+      margin-top: 0.35rem;
+      font-size: 0.95rem;
+      color: var(--gray-500);
+      max-width: 600px;
+    }
+
+    /* HERO + CARRUSEL */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.25fr);
+      gap: 2.5rem;
+      align-items: center;
+      padding-top: 2rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--green-main);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.2vw, 2.9rem);
+      line-height: 1.15;
+      font-weight: 650;
+      color: var(--gray-900);
+    }
+
+    .hero-title span { color: var(--green-main); }
+
+    .hero-lead {
+      margin-top: 0.9rem;
+      font-size: 1rem;
+      color: var(--gray-600);
+      max-width: 36rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.3rem;
+      align-items: center;
+    }
+
+    .hero-note {
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--gray-500);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+      font-size: 0.76rem;
+      color: var(--green-dark);
+      margin-top: 1.1rem;
+    }
+
+    /* Carrusel */
+
+    .hero-carousel {
+      background: radial-gradient(circle at top left, #0f172a, #020617);
+      border-radius: var(--radius-xl);
+      padding: 1.4rem 1.5rem 1.6rem;
+      color: #e5e7eb;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-carousel::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.24), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-carousel-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-carousel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: #9ca3af;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-carousel-header span:last-child {
+      font-size: 0.72rem;
+    }
+
+    .hero-slides {
+      position: relative;
+      min-height: 220px;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateX(12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .hero-slide-image {
+      flex: 0 0 42%;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #22c55e, #22d3ee);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #ecfdf5;
+    }
+
+    .hero-slide-body {
+      flex: 1;
+      font-size: 0.86rem;
+    }
+
+    .hero-slide-body h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: #f9fafb;
+    }
+
+    .hero-slide-body p {
+      color: #d1d5db;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-slide-body .mini-cta {
+      font-size: 0.78rem;
+      color: #a5f3fc;
+    }
+
+    .hero-carousel-controls {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .hero-dots {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.6);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .hero-dot.active {
+      background: #22c55e;
+      transform: scale(1.15);
+    }
+
+    .hero-arrows {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .hero-arrow-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: transparent;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-arrow-btn:hover {
+      background: rgba(15, 23, 42, 0.9);
+      transform: translateY(-1px);
+    }
+
+    /* Grids y cards */
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+      padding: 1.15rem 1.2rem;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.03);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease,
+        background 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .card-kicker {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--green-main);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--gray-900);
+    }
+
+    .card-text {
+      font-size: 0.88rem;
+      color: var(--gray-600);
+    }
+
+    /* Social proof */
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .testimonial {
+      font-size: 0.86rem;
+      color: var(--gray-600);
+    }
+
+    .testimonial-quote {
+      font-size: 0.86rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .testimonial-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gray-800);
+    }
+
+    .testimonial-role {
+      font-size: 0.76rem;
+      color: var(--gray-500);
+    }
+
+    /* Planes */
+
+    .plan {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .plan-highlight {
+      border-color: rgba(16, 185, 129, 0.7);
+      box-shadow: 0 20px 45px rgba(16, 185, 129, 0.25);
+      position: relative;
+      background: linear-gradient(135deg, #ffffff, #ecfdf5);
+    }
+
+    .plan-label {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--green-dark);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .plan-header { margin-bottom: 0.65rem; }
+
+    .plan-name {
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .plan-tag {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      margin-top: 0.15rem;
+    }
+
+    .plan-price {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-top: 0.55rem;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0.35rem 0 1rem;
+      padding: 0;
+      font-size: 0.85rem;
+      color: var(--gray-700);
+    }
+
+    .plan-features li {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      margin-bottom: 0.25rem;
+    }
+
+    .plan-dot {
+      margin-top: 0.45rem;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--green-main);
+      flex-shrink: 0;
+    }
+
+    .plan button { margin-top: auto; width: 100%; }
+
+    .plans-note {
+      font-size: 0.75rem;
+      color: var(--gray-500);
+      margin-top: 0.6rem;
+    }
+
+    /* Conversión */
+
+    .conversion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.2rem;
+    }
+
+    .conversion-card {
+      text-align: center;
+      padding: 1rem 1rem 1.1rem;
+    }
+
+    .conversion-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      margin: 0 auto 0.6rem;
+      background: radial-gradient(circle at top, #059669, #064e3b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ecfdf5;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .conversion-card p {
+      font-size: 0.82rem;
+      color: var(--gray-600);
+    }
+
+    /* Contacto */
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 1.6rem;
+      align-items: flex-start;
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: var(--radius-xl);
+      padding: 1.4rem 1.5rem 1.5rem;
+      border: 1px solid var(--gray-200);
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.06);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .form-row {
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+    }
+
+    .form-row label {
+      color: var(--gray-700);
+      font-weight: 500;
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      border-radius: 999px;
+      border: 1px solid var(--gray-200);
+      padding: 0.55rem 0.9rem;
+      font-size: 0.82rem;
+      outline: none;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .form-row textarea {
+      border-radius: 18px;
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus {
+      border-color: rgba(16, 185, 129, 0.7);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+      background: #f9fffc;
+    }
+
+    .form-helper {
+      margin-top: 0.4rem;
+      font-size: 0.74rem;
+      color: var(--gray-500);
+    }
+
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .pill-soft {
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.06);
+      padding: 0.35rem 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.77rem;
+      color: var(--green-dark);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+      margin-bottom: 0.2rem;
+    }
+
+    .text-small {
+      font-size: 0.82rem;
+      color: var(--gray-600);
+    }
+
+    .faq-list {
+      font-size: 0.82rem;
+      margin-top: 0.4rem;
+    }
+
+    .faq-list p { margin-bottom: 0.35rem; }
+
+    .faq-list strong { color: var(--gray-800); }
+
+    /* About */
+
+    .about-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius-xl);
+      padding: 1.3rem 1.4rem;
+      border: 1px solid var(--gray-200);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: var(--gray-700);
+    }
+
+    .about-highlight {
+      margin-top: 0.9rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 18px;
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+      font-size: 0.84rem;
+      color: var(--gray-800);
+    }
+
+    /* RRSS */
+
+    .social-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .social-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .social-btn {
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--gray-200);
+      background: #ffffff;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .social-btn span.icon {
+      font-size: 1rem;
+    }
+
+    .social-btn:hover {
+      background: #111827;
+      color: #f9fafb;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+    }
+
+    /* Blog */
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .blog-meta {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--green-main);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    .blog-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--gray-900);
+    }
+
+    .blog-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--green-main);
+    }
+
+    /* Footer */
+
+    footer {
+      background: #020617;
+      color: #e5e7eb;
+      padding: 1.75rem 1.5rem 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(31, 41, 55, 0.8);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.76rem;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-right span { color: #9ca3af; }
+
+    .chip {
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .chip:hover {
+      background: rgba(30, 64, 175, 0.7);
+      transform: translateY(-1px);
+    }
+
+    /* Animación scroll reveal */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-carousel {
+        max-width: 460px;
+        margin: 1.5rem auto 0;
+      }
+
+      .testimonials {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid-3,
+      .conversion-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .blog-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .container { padding-inline: 1rem; }
+
+      section + section { margin-top: 3.5rem; }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- NAVBAR -->
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="logo-circle">C</div>
+        <div class="nav-brand-text">
+          <span class="nav-brand-title">CarbonPYME</span>
+          <span class="nav-brand-sub">Huella de carbono para PYMES</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#inicio">Landing</a>
+        <a href="#beneficios">Enfoque</a>
+        <a href="#redes">Redes sociales</a>
+        <a href="#planes">Productos y servicios</a>
+        <a href="#blog">Blog</a>
+        <a href="#conversion">Conversión</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#quienes-somos">Quiénes somos</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn btn-outline"
+                onclick="document.getElementById('redes').scrollIntoView({behavior:'smooth'});">
+          Ver RRSS
+        </button>
+        <button class="btn btn-primary"
+                onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'});">
+          Agenda diagnóstico
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- 2. LANDING PAGE Y ENCABEZADO -->
+      <section id="inicio" class="hero reveal">
+        <div>
+          <p class="hero-eyebrow">Sostenibilidad · Digitalización · PYMES</p>
+          <h1 class="hero-title">
+            ¿Tu PYME quiere medir su <span>huella de carbono</span> pero no sabe por dónde partir?
+          </h1>
+          <p class="hero-lead">
+            CarbonPYME es una plataforma diseñada para PYMES de Temuco y La Araucanía que quieren comenzar
+            su camino hacia la sostenibilidad, cumplir normativas y reducir costos sin contratar
+            consultorías caras.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary"
+                    onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'});">
+              Agenda un diagnóstico gratis
+            </button>
+            <button class="btn btn-outline"
+                    onclick="document.getElementById('planes').scrollIntoView({behavior:'smooth'});">
+              Ver cómo funciona →
+            </button>
+          </div>
+          <p class="hero-note">
+            Esta sección responde a la pregunta central del problema y muestra cómo nuestra solución
+            se conecta con la realidad de las PYMES de la región.
+          </p>
+          <div class="hero-pill">
+            <span>★</span>
+            <span>Prototipo académico · Universidad Católica de Temuco</span>
+          </div>
+        </div>
+
+        <!-- CARRUSEL: Qué hacemos / Por qué / Cómo -->
+        <aside class="hero-carousel">
+          <div class="hero-carousel-inner">
+            <div class="hero-carousel-header">
+              <span>Landing Page · Carrusel</span>
+              <span>Qué hacemos · Por qué · Cómo lo hacemos</span>
+            </div>
+
+            <div class="hero-slides">
+              <!-- Slide 1: Qué hacemos -->
+              <div class="hero-slide active" data-index="0">
+                <div class="hero-slide-image">
+                  Imagen 1 · Qué hacemos
+                </div>
+                <div class="hero-slide-body">
+                  <h3>Qué hacemos</h3>
+                  <p>
+                    A través de un panel sencillo, CarbonPYME calcula y muestra la huella de carbono de tu
+                    empresa usando tus consumos reales de luz, agua, combustibles y residuos.
+                  </p>
+                  <div class="mini-cta">
+                    Ejemplo de imagen: captura del dashboard con la huella total del mes.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2: Por qué lo hacemos -->
+              <div class="hero-slide" data-index="1">
+                <div class="hero-slide-image">
+                  Imagen 2 · Por qué
+                </div>
+                <div class="hero-slide-body">
+                  <h3>Por qué lo hacemos</h3>
+                  <p>
+                    Cada vez más clientes, bancos y licitaciones exigen evidencia de compromisos ambientales.
+                    Queremos que las PYMES de Temuco no queden fuera por falta de información o recursos.
+                  </p>
+                  <div class="mini-cta">
+                    Ejemplo de imagen: gráfico que muestra cómo la huella baja después de implementar acciones.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3: Cómo lo hacemos -->
+              <div class="hero-slide" data-index="2">
+                <div class="hero-slide-image">
+                  Imagen 3 · Cómo lo hacemos
+                </div>
+                <div class="hero-slide-body">
+                  <h3>Cómo lo hacemos</h3>
+                  <p>
+                    Guiamos paso a paso el ingreso de datos, generamos reportes automáticos y entregamos
+                    recomendaciones priorizadas para reducir impacto sin grandes inversiones.
+                  </p>
+                  <div class="mini-cta">
+                    Ejemplo de imagen: flujo simple de 3 pasos con las etapas de uso de la plataforma.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-carousel-controls">
+              <div class="hero-dots">
+                <div class="hero-dot active" data-dot="0"></div>
+                <div class="hero-dot" data-dot="1"></div>
+                <div class="hero-dot" data-dot="2"></div>
+              </div>
+              <div class="hero-arrows">
+                <button class="hero-arrow-btn" id="prevSlide" type="button">‹</button>
+                <button class="hero-arrow-btn" id="nextSlide" type="button">›</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Sub-sección de enfoque: atributos del producto -->
+      <section id="beneficios" class="reveal">
+        <header class="section-header">
+          <p class="section-kicker">Enfoque</p>
+          <h2 class="section-title">Atributos clave del producto conectados a tu segmento.</h2>
+          <p class="section-subtitle">
+            Esta sección profundiza en la experiencia del producto, mostrando cómo resuelve problemas,
+            qué lo hace diferente y por qué es relevante para la psicografía definida en la segmentación.
+          </p>
+        </header>
+
+        <div class="grid-2">
+          <article class="card">
+            <p class="card-kicker">Simplicidad</p>
+            <h3 class="card-title">Onboarding guiado paso a paso.</h3>
+            <p class="card-text">
+              Diseñado para personas no técnicas: formularios claros, ejemplos y ayudas visuales que
+              te acompañan en cada etapa.
+            </p>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">Reportes automáticos</p>
+            <h3 class="card-title">Informes listos para compartir.</h3>
+            <p class="card-text">
+              Reportes en PDF con los datos que piden clientes, bancos y licitaciones, listos para
+              enviar o presentar.
+            </p>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">Precio accesible</p>
+            <h3 class="card-title">Planes pensados para PYMES.</h3>
+            <p class="card-text">
+              Valores simulados de bajo costo que permiten partir sin comprometer grandes presupuestos.
+            </p>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">Acompañamiento</p>
+            <h3 class="card-title">Soporte y educación continua.</h3>
+            <p class="card-text">
+              Capacitaciones breves, material educativo y sesiones de revisión para acompañar el cambio
+              cultural dentro de la empresa.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. BOTONES DE REDES SOCIALES -->
+      <section id="redes" class="reveal">
+        <header class="section-header">
+          <p class="section-kicker">Redes sociales</p>
+          <h2 class="section-title">Conecta la experiencia web con tus contenidos en RRSS.</h2>
+          <p class="section-subtitle">
+            Desde aquí el usuario puede ir a los videos cortos del equipo en Instagram y TikTok, donde se
+            muestra el producto, quiénes somos, educación y contenidos libres, tal como exige la pauta.
+          </p>
+        </header>
+
+        <div class="social-section">
+          <p class="text-small">
+            En tus entregas reales, estos botones deben enlazar a los <strong>4 tipos de posts</strong>:
+            Producto, Empresa, Educación y Libre. Para esta demo usamos enlaces de ejemplo.
+          </p>
+          <div class="social-buttons">
+            <a href="#" class="social-btn">
+              <span class="icon">📱</span>
+              <span>Ver videos en Instagram</span>
+            </a>
+            <a href="#" class="social-btn">
+              <span class="icon">🎬</span>
+              <span>Ver videos en TikTok</span>
+            </a>
+            <a href="#" class="social-btn">
+              <span class="icon">▶</span>
+              <span>Playlist del proyecto</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social proof -->
+      <section id="pruebas" class="reveal">
+        <header class="section-header">
+          <p class="section-kicker">Social proof</p>
+          <h2 class="section-title">Lo que dicen las PYMES con las que conversamos.</h2>
+          <p class="section-subtitle">
+            Testimonios tipo basados en entrevistas y encuestas realizadas a PYMES de Temuco durante el
+            desarrollo del proyecto.
+          </p>
+        </header>
+
+        <div class="testimonials">
+          <article class="card testimonial">
+            <p class="testimonial-quote">
+              “Siempre quisimos medir nuestra huella, pero las consultorías que cotizamos eran muy caras.
+              Una herramienta simple como CarbonPYME nos haría mucho más fácil partir.”
+            </p>
+            <p class="testimonial-name">Carolina, dueña de cafetería</p>
+            <p class="testimonial-role">PYME de gastronomía en Temuco</p>
+          </article>
+
+          <article class="card testimonial">
+            <p class="testimonial-quote">
+              “Los bancos nos piden cada vez más información ambiental. Tener reportes automáticos nos
+              ahorraría horas preparando planillas.”
+            </p>
+            <p class="testimonial-name">Rodrigo, gerente de servicios</p>
+            <p class="testimonial-role">Servicios profesionales</p>
+          </article>
+
+          <article class="card testimonial">
+            <p class="testimonial-quote">
+              “Nos interesa mostrar a nuestros clientes que nos tomamos en serio la sostenibilidad.
+              Si el sistema es claro y está en español simple, lo usaríamos sin problema.”
+            </p>
+            <p class="testimonial-name">Marcela, socia de empresa de turismo</p>
+            <p class="testimonial-role">Turismo rural</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. PRODUCTOS Y SERVICIOS -->
+      <section id="planes" class="reveal">
+        <header class="section-header">
+          <p class="section-kicker">Productos y servicios</p>
+          <h2 class="section-title">Producto estrella y versiones de CarbonPYME.</h2>
+          <p class="section-subtitle">
+            Definimos un producto estrella (Plan Pro) y dos versiones asociadas. Los textos siguen las
+            seis categorías de conversión: precio, descripción, reseñas, especificaciones, imágenes y
+            disponibilidad.
+          </p>
+        </header>
+
+        <div class="grid-3">
+          <article class="card plan">
+            <div class="plan-header">
+              <h3 class="plan-name">Básico</h3>
+              <p class="plan-tag">Para microempresas que dan su primer paso en sostenibilidad.</p>
+              <p class="plan-price">$4.990 / mes</p>
+            </div>
+            <ul class="plan-features">
+              <li><span class="plan-dot"></span><span>Diagnóstico inicial de huella de carbono.</span></li>
+              <li><span class="plan-dot"></span><span>Reporte simple en PDF.</span></li>
+              <li><span class="plan-dot"></span><span>Soporte por email en horario laboral.</span></li>
+            </ul>
+            <button class="btn btn-outline">Simular contratación (mockup)</button>
+          </article>
+
+          <article class="card plan plan-highlight">
+            <div class="plan-label">Producto estrella</div>
+            <div class="plan-header">
+              <h3 class="plan-name">Pro</h3>
+              <p class="plan-tag">Para PYMES con 5–50 trabajadores y necesidades de seguimiento.</p>
+              <p class="plan-price">$12.000 / mes</p>
+            </div>
+            <ul class="plan-features">
+              <li><span class="plan-dot"></span><span>Todo lo del plan Básico.</span></li>
+              <li><span class="plan-dot"></span><span>Dashboard interactivo con indicadores clave.</span></li>
+              <li><span class="plan-dot"></span><span>Recomendaciones priorizadas por impacto y costo.</span></li>
+              <li><span class="plan-dot"></span><span>Exportación de datos para licitaciones.</span></li>
+            </ul>
+            <button class="btn btn-primary">Simular contratación (mockup)</button>
+          </article>
+
+          <article class="card plan">
+            <div class="plan-header">
+              <h3 class="plan-name">Premium</h3>
+              <p class="plan-tag">Para empresas que requieren acompañamiento avanzado.</p>
+              <p class="plan-price">$39.000 / mes</p>
+            </div>
+            <ul class="plan-features">
+              <li><span class="plan-dot"></span><span>Todo el plan Pro.</span></li>
+              <li><span class="plan-dot"></span><span>Acompañamiento en certificaciones ambientales.</span></li>
+              <li><span class="plan-dot"></span><span>Soporte prioritario y sesiones trimestrales.</span></li>
+            </ul>
+            <button class="btn btn-outline">Simular contratación (mockup)</button>
+          </article>
+        </div>
+
+        <p class="plans-note">
+          *Valores referenciales para la demo del proyecto académico. No corresponden a precios comerciales reales.
+        </p>
+      </section>
+
+      <!-- 5. BLOG CORPORATIVO -->
+      <section id="blog" class="reveal">
+        <header class="section-header">
+          <p class="section-kicker">Blog corporativo</p>
+          <h2 class="section-title">Contenido para atraer tráfico orgánico según la psicografía.</h2>
+          <p class="section-subtitle">
+            Ejemplos de posts tipo que no hablan directamente del producto, sino de los desafíos de tu
+            audiencia. Pueden trabajarse como Short-Tail y Long-Tail Keywords.
+          </p>
+        </header>
+
+        <div class="blog-grid">
+          <article class="card">
+            <div class="blog-meta">Eficiencia energética</div>
+            <h3 class="blog-title">5 acciones simples para bajar tu consumo de energía en un 15%.</h3>
+            <p class="card-text">
+              Horarios inteligentes de equipos, mantención básica y cambios de hábitos que cualquier
+              PYME puede aplicar sin grandes inversiones.
+            </p>
+            <a href="#" class="blog-link">
+              <span>Leer más (mockup)</span> <span>→</span>
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="blog-meta">Huella de carbono</div>
+            <h3 class="blog-title">Huella de carbono para PYMES: una guía rápida para Temuco.</h3>
+            <p class="card-text">
+              Qué es, cómo se mide y por qué cada vez más clientes y bancos la exigen como requisito
+              mínimo para trabajar con ellos.
+            </p>
+            <a href="#" class="blog-link">
+              <span>Leer más (mockup)</span> <span>→</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONVERSIÓN (6 categorías) -->
+      <section id="conversion" class="reveal">
+        <header class="section-header">
+          <p class="section-kicker">Conversión</p>
+          <h2 class="section-title">Seis componentes que ayudan a tomar la decisión.</h2>
+          <p class="section-subtitle">
+            Esta sección conecta la teoría de conversión vista en clases con el contexto de CarbonPYME:
+            precio, disponibilidad, imágenes, descripción, reseñas y especificaciones técnicas.
+          </p>
+        </header>
+
+        <div class="conversion-grid">
+          <article class="card conversion-card">
+            <div class="conversion-circle">Pricing</div>
+            <p>Precios claros y escalonados según tamaño de empresa, sin costos ocultos.</p>
+          </article>
+
+          <article class="card conversion-card">
+            <div class="conversion-circle">Availability</div>
+            <p>Plataforma disponible 24/7 vía web, ideal para turnos y trabajo remoto.</p>
+          </article>
+
+          <article class="card conversion-card">
+            <div class="conversion-circle">Images</div>
+            <p>Mockups del dashboard y reportes que muestran la experiencia antes de registrarse.</p>
+          </article>
+
+          <article class="card conversion-card">
+            <div class="conversion-circle">Description</div>
+            <p>Texto en lenguaje simple e inclusivo, centrado en problemas reales de las PYMES.</p>
+          </article>
+
+          <article class="card conversion-card">
+            <div class="conversion-circle">Reviews</div>
+            <p>Testimonios que validan el valor percibido y reducen la incertidumbre.</p>
+          </article>
+
+          <article class="card conversion-card">
+            <div class="conversion-circle">Product Specs</div>
+            <p>Detalle de qué datos se ingresan, qué indicadores se calculan y en qué formatos.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6 y 7. CONTACTO Y GEOLOCALIZACIÓN -->
+      <section id="contacto" class="reveal">
+        <header class="section-header">
+          <p class="section-kicker">Contacto y geolocalización</p>
+          <h2 class="section-title">Conversemos sobre la huella de tu PYME.</h2>
+          <p class="section-subtitle">
+            Este formulario es un mockup académico que representa el método de contacto, sugerencias
+            estandarizadas y los puntos de georreferencia que se podrían integrar en una versión real.
+          </p>
+        </header>
+
+        <div class="contact-layout">
+          <div class="form-card">
+            <form>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="nombre">Nombre y apellido</label>
+                  <input id="nombre" type="text" placeholder="Ej: Carolina Pérez" />
+                </div>
+                <div class="form-row">
+                  <label for="pyme">Nombre de la PYME</label>
+                  <input id="pyme" type="text" placeholder="Ej: Restaurante Los Coihues" />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="correo">Correo</label>
+                  <input id="correo" type="email" placeholder="contacto@ejemplo.cl" />
+                </div>
+                <div class="form-row">
+                  <label for="sector">Sector</label>
+                  <select id="sector">
+                    <option>Gastronomía</option>
+                    <option>Comercio minorista</option>
+                    <option>Servicios profesionales</option>
+                    <option>Turismo</option>
+                    <option>Otro</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="mensaje">¿Qué te gustaría mejorar?</label>
+                <textarea id="mensaje"
+                          placeholder="Ej: Reducir consumo de energía, entender huella de carbono, preparar reportes para licitaciones..."></textarea>
+              </div>
+
+              <button type="button" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">
+                Enviar (mockup)
+              </button>
+
+              <p class="form-helper">
+                Para efectos del curso, este formulario no envía datos reales.
+              </p>
+            </form>
+          </div>
+
+          <div class="info-stack">
+            <div class="card">
+              <span class="pill-soft">Geolocalización</span>
+              <p class="text-small">
+                Proyecto desarrollado en Temuco, con foco en PYMES de la Región de La Araucanía. En una
+                implementación real, aquí se integraría un mapa (Google Maps) con la ubicación del centro
+                de operaciones y zonas de atención.
+              </p>
+            </div>
+
+            <div class="card">
+              <span class="pill-soft">Preguntas frecuentes</span>
+              <div class="faq-list">
+                <p><strong>¿Necesito conocimientos técnicos?</strong> No. El sistema está pensado para
+                  dueños y administradores.</p>
+                <p><strong>¿Puedo partir con un plan básico?</strong> Sí. Puedes comenzar con un plan
+                  menor y escalar si lo necesitas.</p>
+                <p><strong>¿Sirve para licitaciones?</strong> La idea es que los reportes te ayuden a
+                  mostrar compromisos ambientales frente a clientes y organismos públicos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. QUIÉNES SOMOS -->
+      <section id="quienes-somos" class="reveal">
+        <header class="section-header">
+          <p class="section-kicker">Quiénes somos</p>
+          <h2 class="section-title">Un equipo de estudiantes conectados con la realidad local.</h2>
+          <p class="section-subtitle">
+            Esta sección establece la creencia, experiencia e historia del equipo para aumentar la
+            credibilidad frente al segmento definido en la segmentación.
+          </p>
+        </header>
+
+        <div class="about-card">
+          <p>
+            CarbonPYME es un proyecto académico desarrollado por estudiantes de Ingeniería de la
+            Universidad Católica de Temuco. Durante el semestre investigamos la realidad de las PYMES de
+            la región en temas de sostenibilidad y digitalización.
+          </p>
+          <p style="margin-top:0.6rem;">
+            A través de entrevistas, encuestas y trabajo colaborativo, identificamos que muchas PYMES
+            quieren medir su huella de carbono, pero las soluciones actuales son caras, complejas o poco
+            adaptadas a su contexto.
+          </p>
+
+          <div class="about-highlight">
+            <strong>Nuestro propósito</strong><br />
+            Acompañar a las PYMES de Temuco y La Araucanía en su transición hacia una economía más
+            sostenible, usando datos simples y tecnología cercana.<br />
+            <span style="font-size:0.78rem;color:var(--gray-500);display:block;margin-top:0.3rem;">
+              “No queremos que la sostenibilidad sea un lujo para grandes empresas, sino una herramienta
+              al alcance de cualquier emprendimiento”.
+            </span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        © 2025 CarbonPYME · Proyecto académico Universidad Católica de Temuco.
+      </div>
+      <div class="footer-right">
+        <span>Síguenos en:</span>
+        <button class="chip">Instagram</button>
+        <button class="chip">TikTok</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- JS: animaciones de scroll + carrusel -->
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.18 }
+  );
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+  // Carrusel
+  const slides = document.querySelectorAll(".hero-slide");
+  const dots = document.querySelectorAll(".hero-dot");
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    slides.forEach((s) => s.classList.remove("active"));
+    dots.forEach((d) => d.classList.remove("active"));
+    slides[index].classList.add("active");
+    dots[index].classList.add("active");
+    currentSlide = index;
+  }
+
+  document.getElementById("nextSlide").addEventListener("click", () => {
+    const next = (currentSlide + 1) % slides.length;
+    showSlide(next);
+  });
+
+  document.getElementById("prevSlide").addEventListener("click", () => {
+    const prev = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(prev);
+  });
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = Number(dot.dataset.dot);
+      showSlide(idx);
+    });
+  });
+</script>
+</body>
+</html>

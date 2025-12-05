@@ -36,7 +36,7 @@ export function SocialSection() {
               className="group bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <Link
-                href="https://instagram.com/tu_cuenta" // 👈 tu URL aquí
+                href="https://www.instagram.com/carbonpyme/" // 👈 tu URL aquí
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -52,7 +52,7 @@ export function SocialSection() {
               className="group bg-gradient-to-r from-gray-900 to-gray-700 hover:from-black hover:to-gray-800 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <Link
-                href="https://tiktok.com/@tu_cuenta" // 👈 tu URL aquí
+                href="https://www.tiktok.com/@carbonpyme" // 👈 tu URL aquí
                 target="_blank"
                 rel="noopener noreferrer"
               >
